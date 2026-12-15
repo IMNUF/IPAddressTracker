@@ -17,14 +17,14 @@
 
 // Leaflet's stylesheet that makes the map display properly.
 // vanilla css
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+	  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <link rel="stylesheet" href="./css/style.css"/>
 
 //script file 
   <script src="./js/theme-pref.js"> </script>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+	  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
   <script src="./js/config.js" defer></script>
   <script src="./js/color-scheme.js" defer></script>
   <script src="./js/utils.js" defer></script>
@@ -34,6 +34,44 @@
 
 
 <body>
+
+  <header class="header">
+    <h1 class="header__title">IP Address Tracker</h1>
+
+    <form class="search" id="search-form" role="search" novalidate>
+      <label for="search-input" class="sr-only">Search for any IP address or domain</label>
+      <input
+        class="search__input"
+        id="search-input"
+        type="text"
+        name="query"
+        inputmode="url"
+        placeholder="Search for any IP address or domain"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-describedby="search-error"
+        aria-invalid="false"
+      />
+      <button class="search__button" type="submit">
+        <span class="sr-only">Search</span>
+        <img src="./images/icon-arrow.svg" alt="" width="11" height="14" aria-hidden="true" />
+      </button>
+    </form>
+    <p class="search__error" id="search-error"></p>
+
+    <button class="scheme-toggle" id="scheme-toggle" type="button" aria-pressed="false">
+      <span class="sr-only">Dark mode</span>
+      <svg class="scheme-toggle__icon scheme-toggle__icon--moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+      </svg>
+      <svg class="scheme-toggle__icon scheme-toggle__icon--sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.5" fill="currentColor" />
+        <path stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+      </svg>
+    </button>
+  </header>
 
   IP Address Tracker
 
