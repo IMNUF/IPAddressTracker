@@ -1,0 +1,32 @@
+:root {
+  /* Style guide */
+  --gray-950: hsl(0, 0%, 17%);
+  --gray-400: hsl(0, 0%, 58%);
+  --gray-500: hsl(0, 0%, 46%);
+  --white: hsl(0, 0%, 100%);
+  --black: hsl(0, 0%, 0%);
+
+  /* light theme */
+  --page-bg: hsl(200, 12%, 93%);
+  --surface: var(--white);
+  --text: var(--gray-950);
+  --text-muted: var(--gray-500);
+  --divider: hsla(0, 0%, 0%, 0.15);
+  --input-bg: var(--white);
+  --input-text: var(--gray-950);
+  --input-placeholder: var(--gray-500);
+  --input-hover-ring: hsl(0, 0%, 82%);
+  --button-bg: var(--black);
+  --button-bg-hover: hsl(0, 0%, 25%);
+  --error: var(--white); 
+  --pin: var(--gray-950);
+  --shadow: 0 50px 50px -25px hsla(0, 0%, 0%, 0.1);
+  --focus: var(--white);
+
+  --radius: 15px;
+  --header-h: 300px;
+  --gutter: 24px;
+  --ease: 0.2s ease;
+
+  color-scheme: light;
+}
