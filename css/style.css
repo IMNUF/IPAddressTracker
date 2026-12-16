@@ -31,7 +31,8 @@
   color-scheme: light;
 }
 
-/* Dark theme: set on <html data-color-scheme="dark"> by js/color-scheme.js */
+/* Dark theme: set on <html data-color-scheme="dark"> 
+by js/color-scheme.js */
 :root[data-color-scheme="dark"] {
   --page-bg: hsl(220, 10%, 9%);
   --surface: hsl(220, 8%, 14%);
