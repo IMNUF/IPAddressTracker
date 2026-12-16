@@ -30,3 +30,50 @@
 
   color-scheme: light;
 }
+
+/* Dark theme: set on <html data-color-scheme="dark"> by js/color-scheme.js */
+:root[data-color-scheme="dark"] {
+  --page-bg: hsl(220, 10%, 9%);
+  --surface: hsl(220, 8%, 14%);
+  --text: hsl(0, 0%, 95%);
+  --text-muted: hsl(0, 0%, 66%);
+  --divider: hsla(0, 0%, 100%, 0.14);
+  --input-bg: hsl(220, 8%, 14%);
+  --input-text: hsl(0, 0%, 95%);
+  --input-placeholder: hsl(0, 0%, 66%);
+  --input-hover-ring: hsl(0, 0%, 38%);
+  --button-bg: var(--black);
+  --button-bg-hover: hsl(0, 0%, 25%);
+  --pin: color-mix(in srgb, var(--tint-b) 55%, white);
+  --shadow: 0 50px 50px -25px hsla(0, 0%, 0%, 0.5);
+  --header-dim: 0.35;
+
+  color-scheme: dark;
+}
+
+/* ---------- Reset ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Rubik", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+  color: var(--text);
+  background: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--ease), color var(--ease);
+}
