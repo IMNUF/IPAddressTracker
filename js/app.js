@@ -1,4 +1,4 @@
-
+//turns on strict mode, a stricter version of JavaScript that turns common mistakes into errors.
 "use strict";
 
 // Settings 
@@ -26,7 +26,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // Map (Leaflet)
 
-// Start on a default view; moves as soon as the first lookup finishes.
+// Start on a default view and moves as soon as the first lookup finishes.
 const map = L.map("map", { zoomControl: false }).setView([40.6782, -73.9442], MAP_ZOOM);
 
 // The results card covers the top-left corner, so put the zoom buttons bottom-right.
@@ -135,3 +135,83 @@ function errorMessage(error) {
   if (error instanceof TypeError) return "Couldn't reach the location service. Check your connection.";
   return "Something went wrong. Please try again.";
 }
+
+//  Updating the page
+
+function setLoading(isLoading) {
+  resultsCard.setAttribute("aria-busy", String(isLoading));
+  // aria-disabled (rather than disabled) keeps keyboard focus on the button.
+  button.setAttribute("aria-disabled", String(isLoading));
+}
+
+function showError(message) {
+  errorText.textContent = message;
+  input.setAttribute("aria-invalid", message ? "true" : "false");
+  if (message) statusText.textContent = message;
+}
+
+function showResults(data) {
+  const location = formatLocation(data.location);
+
+  ipText.textContent = data.ip;
+  locationText.textContent = location;
+  timezoneText.textContent = formatTimezone(data.location.timezone);
+  ispText.textContent = data.isp || "Unknown";
+
+  statusText.textContent = `Showing ${data.ip}, located in ${location}.`;
+  showOnMap(data.location.lat, data.location.lng);
+}
+
+let isLoading = false;
+
+async function search(query) {
+  if (!API_KEY) {
+    showError("Add your IPify API key at the top of js/app.js.");
+    setLoading(false);
+    return;
+  }
+
+  isLoading = true;
+  setLoading(true);
+  showError("");
+
+  try {
+    const data = await fetchLocation(query);
+    showResults(data);
+  } catch (error) {
+    console.error(error);
+    showError(errorMessage(error));
+  } finally {
+    isLoading = false;
+    setLoading(false);
+  }
+}
+
+// Events
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault(); // stop the page from reloading
+  if (isLoading) return;
+
+  const value = input.value.trim();
+
+  if (!value) {
+    showError("Please enter an IP address or domain.");
+    input.focus();
+  } else if (isIPv4(value) || isIPv6(value)) {
+    search({ ip: value });
+  } else if (isDomain(value)) {
+    search({ domain: value.toLowerCase() });
+  } else {
+    showError("Enter a valid IP address or domain.");
+    input.focus();
+  }
+});
+
+// Clears error as soon as the user starts typing again.
+input.addEventListener("input", () => {
+  if (errorText.textContent) showError("");
+});
+
+// On page load, show the visitor's own IP address.
+search({});
