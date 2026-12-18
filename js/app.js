@@ -33,7 +33,7 @@ const map = L.map("map", { zoomControl: false }).setView([40.6782, -73.9442], MA
 L.control.zoom({ position: "bottomright" }).addTo(map);
 
 L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=cb1_5rap_1_6b4d01309f72b6df6af035df`, {
-  maxZoom: 19,
+  maxZoom: 18,
   attribution:
     '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors ' +
     '&copy; <a href="https://carto.com/attributions">CARTO</a>',
