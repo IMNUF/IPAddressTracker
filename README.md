@@ -277,5 +277,5 @@ The challenges were both configuration and logic. Leaflet's website now shows a 
 
 Accessibility:  The style guide's light gray failed contrast checks for the small labels, so I used a slightly darker shade. I used a description list for the results, and linked error messages to the input with ARIA attributes.
 
-Potential changes will be moving the API calls into a serverless function to keep the keys private, adding automated tests, cache recent lookups to save API credits, and bring dark mode back as an optional feature as well as a color theme that changes with every location/ip address.
+Potential changes will be possibly moving the API calls into a serverless function to keep the keys private, adding automated tests, cache recent lookups to save API credits, and bring dark mode back as an optional feature as well as a color theme that changes with every location/ip address.
 
