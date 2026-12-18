@@ -3,7 +3,7 @@
 A responsive web app that shows where any IP address or domain is located. It displays the IP address, location, timezone and internet service provider (ISP), with the location pinned on an interactive map.
 built with HTML, CSS and JavaScript, the [IPify Geolocation API](https://geo.ipify.org/) and [Leaflet](https://leafletjs.com/).
 
-**Live site:** https://github.com/IMNUF/IPAddressTracker
+**Live site:** https://imnuf.github.io/IPAddressTracker/
 
 ---
 
@@ -250,7 +250,7 @@ The site is static, so it can be hosted anywhere.
 1. Push the repository to GitHub.
 2. Go to **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
-4. The site is published at `https://github.com/IMNUF/IPAddressTracker` after a minute or two.
+4. The site is published at `https://imnuf.github.io/IPAddressTracker/` after a minute or two.
 
 
 ---
