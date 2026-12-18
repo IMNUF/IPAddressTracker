@@ -3,7 +3,7 @@
 A responsive web app that shows where any IP address or domain is located. It displays the IP address, location, timezone and internet service provider (ISP), with the location pinned on an interactive map.
 built with HTML, CSS and JavaScript, the [IPify Geolocation API](https://geo.ipify.org/) and [Leaflet](https://leafletjs.com/).
 
-**Live site:** /i need to insert the url from github pages here/
+**Live site:** https://github.com/IMNUF/IPAddressTracker
 
 ---
 
@@ -89,7 +89,7 @@ Users should be able to:
 1. **Clone the repository**
 
    ```bash
-   git clone: /i need to insert the url from github here/
+   git clone: https://github.com/IMNUF/IPAddressTracker
    cd ip-address-tracker
    ```
 
@@ -250,7 +250,7 @@ The site is static, so it can be hosted anywhere.
 1. Push the repository to GitHub.
 2. Go to **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
-4. The site is published at `https://imnuf.github.io/ip-address-tracker/` after a minute or two.
+4. The site is published at `https://github.com/IMNUF/IPAddressTracker` after a minute or two.
 
 
 ---
@@ -273,7 +273,7 @@ The site is static, so it can be hosted anywhere.
 
 I started by turning the design images from frontendmentor into semantic HTML and mobile-first CSS, then added the Leaflet map and connected the IPify API. My first version included extras such as dark mode and header colors that changed with each location. I eventually removed them (as the code was getting too complicated for my comprehension at this time) and decided to  focus on what the project asked for. I wanted to understand in depth every line of code as well as every file within the project.
 
-The challenges were both configuration and logic. Leaflet's website now shows a 2.0 beta that uses JavaScript modules, which didn't match my 1.9.4 code. I learned to tell library versions apart, and to read the integrity hashes that confirm a CDN file is genuine. I also wondered whether my API key belonged in a `.env` file. I learned that browsers can't read `.env` files, and that any key used in front-end code is visible to visitors. Restricting the key to my domain is the realistic protection for a static site. Another challenge was when i went live on my server, CARTO's map tiles showed an "API key required" watermark. I added an optional CARTO key setting, with OpenStreetMap tiles as a fallback that needs no key.
+The challenges were both configuration and logic. Leaflet's website now shows a 2.0 beta that uses JavaScript modules, which didn't match my 1.9.4 code. I learned to tell library versions apart, and to read the integrity hashes that confirm a CDN file is genuine. I also wondered whether my API key belonged in a `.env` file. I learned that browsers can't read `.env` files, and that any key used in front-end code is visible to visitors. Restricting the key to my domain is the realistic protection for a static site. Another challenge was when i went live on my server, CARTO's map tiles showed an "API key required" watermark. I signed up for an account and added an optional CARTO key setting, with OpenStreetMap tiles as a fallback that needs no key.
 
 Accessibility:  The style guide's light gray failed contrast checks for the small labels, so I used a slightly darker shade. I used a description list for the results, and linked error messages to the input with ARIA attributes.
 

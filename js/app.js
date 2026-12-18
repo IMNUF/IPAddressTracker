@@ -25,16 +25,15 @@ const ispText = document.getElementById("isp");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // Map (Leaflet)
-
 // Start on a default view and moves as soon as the first lookup finishes.
 const map = L.map("map", { zoomControl: false }).setView([40.6782, -73.9442], MAP_ZOOM);
 
-// The results card covers the top-left corner, so put the zoom buttons bottom-right.
+//L Refers to the leaflet library 
+// The results card covers the top-left corner and the zoom buttons bottom-right.
 L.control.zoom({ position: "bottomright" }).addTo(map);
 
-L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5rap_1_6b4d01309f72b6df6af035df`, {
+L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=cb1_5rap_1_6b4d01309f72b6df6af035df`, {
   maxZoom: 19,
-  subdomains: "abcd",
   attribution:
     '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors ' +
     '&copy; <a href="https://carto.com/attributions">CARTO</a>',
@@ -65,7 +64,7 @@ function isIPv4(value) {
 }
 
 function isIPv6(value) {
-  // e.g. 2001:4860:4860::8888. The browser's URL parser checks the format for us.
+// e.g. 2010:4860:4860::8888. The browser's URL parser checks the format.
   if (!value.includes(":")) return false;
   try {
     new URL(`http://[${value}]/`);
@@ -82,7 +81,7 @@ function isDomain(value) {
 
 // Formatting the results to match the design
 
-// IPify returns US states as full names ("New York") this converts the names into their two-letter postal codes.
+// IPify returns US states as full names ("New York") this converts the names into two-letter postal codes.
 const US_STATES = {
   Alabama: "AL", Alaska: "AK", Arizona: "AZ", Arkansas: "AR", California: "CA", Colorado: "CO",
   Connecticut: "CT", Delaware: "DE", "District of Columbia": "DC", Florida: "FL", Georgia: "GA",
